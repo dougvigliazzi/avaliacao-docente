@@ -7,13 +7,13 @@ setTimeout("fecha()",3000);
 </script>
 </head>
 <body>
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 //captura variaveis
-$ra=$HTTP_POST_VARS["ra"];
-$comentario = $HTTP_POST_VARS["comentario"];
-$sessao = $HTTP_POST_VARS["sessao"];
-$sem = $HTTP_POST_VARS["sem"];
-$ip = $HTTP_POST_VARS["ip"];
+$ra=$_POST["ra"];
+$comentario = $_POST["comentario"];
+$sessao = $_POST["sessao"];
+$sem = $_POST["sem"];
+$ip = $_POST["ip"];
 
 //echo "$disc = $nota";
 //abre conexão com o banco

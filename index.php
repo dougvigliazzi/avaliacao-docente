@@ -6,7 +6,7 @@
 </head>
 
 <body oncontextmenu="return false" ondragstart="return false" onselectstart="return false" onview="return false">
-<?
+<?php
 
 $data_inicio_a=date("d/m/Y");
 $checa_d_a_i="16/07/2013";
@@ -16,7 +16,7 @@ if($data_inicio_a<$checa_d_a_i&&$data_inicio_a>$checa_d_a_f){
 	echo "<font face=\"Verdana, Arial, Helvetica, sans-serif\"><h1>Avalia&ccedil;&atilde;o Docente Indispon&iacute;vel</h1>";
 }else{
 ?>  
-<div align="center"><font face="Verdana, Arial, Helvetica, sans-serif"><h1>Avalia&ccedil;&atilde;o Docente</h1><h2>de <? echo $checa_d_a_i;?> a <? echo $checa_d_a_f;?> </font> </div>
+<div align="center"><font face="Verdana, Arial, Helvetica, sans-serif"><h1>Avalia&ccedil;&atilde;o Docente</h1><h2>de <?php echo $checa_d_a_i;?> a <?php echo $checa_d_a_f;?> </font> </div>
 <div align="center"> 
   <form action="validaEmail.php" method="post" name="login" id="login">
     <table width="501" border="1" cellspacing="0" bordercolor="#000000">
@@ -42,7 +42,7 @@ if($data_inicio_a<$checa_d_a_i&&$data_inicio_a>$checa_d_a_f){
     </table>
     </form>
 </div>
-<? }?>
+<?php }?>
 </body>
 </html>
 

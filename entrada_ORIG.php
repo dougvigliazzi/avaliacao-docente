@@ -2,19 +2,19 @@
 <head>
 <title>[Sistema de Acompanhamento de Notas/Freq&uuml;&ecirc;ncia]</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 //registro de session
 /*  session_start();
-  session_register("nome_s");
-  session_register("ra_s");
+  $_SESSION['nome_s'] = $nome_s ?? null;
+  $_SESSION['ra_s'] = $ra_s ?? null;
 */
 
 //$name=$nome_s;
 //$ra=$ra_s;
-$name=$HTTP_POST_VARS["nome"];
-$ra=$HTTP_POST_VARS["ra"];
-$semestre=$HTTP_POST_VARS["semestre"];
-$ip_session=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+$name=$_POST["nome"];
+$ra=$_POST["ra"];
+$semestre=$_POST["semestre"];
+$ip_session=$_SERVER['REMOTE_ADDR'];
 $SID=session_id();
 include ("dic_sql.inc");
 
@@ -34,16 +34,16 @@ mysql_select_db("notas",$conntemp);
   </tr>
   <tr> 
     <td><p align="center"><font face="Verdana, Arial, Helvetica, sans-serif"><strong>[ 
-        <? echo "  Semestre: "; echo $semestre; echo "º" ?> </strong> , Bem 
+        <?php echo "  Semestre: "; echo $semestre; echo "º" ?> </strong> , Bem 
         Vindo ao Sistema! <strong>]</strong></font></p></td>
     <td width="60"> 
       <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong><a href="index.php" target="_top">SAIR</a></strong></font></div></td>
-    <td width="120"><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a href="atualiza_senha.php?ra=<? echo $ra ?>" target="notas"><strong>Alterar 
+    <td width="120"><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a href="atualiza_senha.php?ra=<?php echo $ra ?>" target="notas"><strong>Alterar 
         Senha</strong></a></font></div></td>
   </tr>
   <tr> 
 </table>
-<? 
+<?php 
 //seleciona perguntas bloco 1
 $sqltemp="select * from perguntas where bloco = 1";
 $rstemp_query=mysql_query($sqltemp,$conntemp);
@@ -89,16 +89,16 @@ $i=0;
         <td colspan="9"> 
     <font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Pergunta: 
     O professor...</strong></font></td></tr> 
-        <? //escreve as perguntas do bloco 1
+        <?php //escreve as perguntas do bloco 1
 		while($rstemp=$rstemp=mysql_fetch_array($rstemp_query) ){ ?>
   <form name="avaliar" action="inclui.php" method="post" target="_BLANK">
-                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><br>[<? echo $rstemp["perguntas"]; ?>] </font></td></tr>
+                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><br>[<?php echo $rstemp["perguntas"]; ?>] </font></td></tr>
                 <tr> 
-                <? //escreve os registros disciplinas e docentes 
+                <?php //escreve os registros disciplinas e docentes 
 			for($ii=0;$ii<$totlinhas;$ii++){
 				?>
                     <td bgcolor="#99CCFF"> <font size="1" face="Verdana, Arial, Helvetica, sans-serif">
-                      <? echo $disc[$ii]; ?> || <b><?  echo $doc[$ii]; ?>:</b></font> 
+                      <?php echo $disc[$ii]; ?> || <b><?php  echo $doc[$ii]; ?>:</b></font> 
 			<select name="resp">
                           <option value="1">1</option>
                           <option value="2">2</option>
@@ -106,26 +106,26 @@ $i=0;
                           <option value="4">4</option>
                           <option value="5">5</option>
                       </select>
-                      </td><?  } ?>
+                      </td><?php  } ?>
                   
     <td> <div align="center">
-        <input name="pergunta" type="hidden" value="<? echo $rstemp["id_pergunta"]; ?>">
-          <input name="sessao" type="hidden" id="sessao" value="<? echo $SID; ?>">
-          <input name="ip" type="hidden" id="ip" value="<? echo $ip_session; ?>">
-        <input name="semestre" type="hidden" value="<? echo $semestre; ?>">
-        <input type="submit" value="Avaliar"><? echo mysql_error();?></form>
+        <input name="pergunta" type="hidden" value="<?php echo $rstemp["id_pergunta"]; ?>">
+          <input name="sessao" type="hidden" id="sessao" value="<?php echo $SID; ?>">
+          <input name="ip" type="hidden" id="ip" value="<?php echo $ip_session; ?>">
+        <input name="semestre" type="hidden" value="<?php echo $semestre; ?>">
+        <input type="submit" value="Avaliar"><?php echo mysql_error();?></form>
       </div></td></tr>
-	   <? } ?>
+	   <?php } ?>
 </td>
 </tr>
-	   <?
+	   <?php
 		$rstemp2=null;
 		$rstemp=null;
 		?>
 </table>
 <p></p>
 <table width="100%" border="0">
-<? 
+<?php 
 //seleciona perguntas bloco 2
 $sqltemp="select * from perguntas where bloco = 2";
 $rstemp_query=mysql_query($sqltemp,$conntemp);
@@ -155,42 +155,42 @@ $rstemp_query=mysql_query($sqltemp,$conntemp);
   <form name="avaliar" action="inclui.php" method="post">
     <font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Pergunta: 
     Quanto ao conteúdo da disciplina...</strong></font></td></tr> 
-        <? //escreve as perguntas do bloco 1
+        <?php //escreve as perguntas do bloco 1
 		while($rstemp=$rstemp=mysql_fetch_array($rstemp_query) ){ ?>
-                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<? echo $rstemp["perguntas"]; ?>] </font></td></tr>
+                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<?php echo $rstemp["perguntas"]; ?>] </font></td></tr>
                 <tr> 
-                <? //escreve os registros disciplinas e docentes 
+                <?php //escreve os registros disciplinas e docentes 
 					for($ii=0;$ii<$totlinhas;$ii++){
 				?>
                     <td bgcolor="#99CCFF"> <font size="1" face="Verdana, Arial, Helvetica, sans-serif">
-                      <? echo $disc[$ii]; ?> || <b><?  echo $doc[$ii]; ?>:</b></font> 
-					  <select name="resp<? echo $resp[$ii];?>">
+                      <?php echo $disc[$ii]; ?> || <b><?php  echo $doc[$ii]; ?>:</b></font> 
+					  <select name="resp<?php echo $resp[$ii];?>">
                           <option value="1">1</option>
                           <option value="2">2</option>
                           <option value="3">3</option>
                           <option value="4">4</option>
                           <option value="5">5</option>
                       </select>
-                      </td><?  } ?>
+                      </td><?php  } ?>
                   
     <td> <div align="center">
-        <input name="pergunta" type="hidden" value="<? echo $rstemp["id_pergunta"]; ?>">
-          <input name="sessao" type="hidden" id="sessao" value="<? echo $SID; ?>">
-          <input name="ip" type="hidden" id="ip" value="<? echo $ip_session; ?>">
-        <input name="semestre" type="hidden" value="<? echo $semestre; ?>">
-        <input type="submit" value="Avaliar"><? echo mysql_error();?>
+        <input name="pergunta" type="hidden" value="<?php echo $rstemp["id_pergunta"]; ?>">
+          <input name="sessao" type="hidden" id="sessao" value="<?php echo $SID; ?>">
+          <input name="ip" type="hidden" id="ip" value="<?php echo $ip_session; ?>">
+        <input name="semestre" type="hidden" value="<?php echo $semestre; ?>">
+        <input type="submit" value="Avaliar"><?php echo mysql_error();?>
       </div></form></td></tr>
-	   <? } ?>
+	   <?php } ?>
 			</td>
        </tr>
-	   <?
+	   <?php
 		$rstemp2=null;
 		$rstemp=null;
 		?>
 </table>
 <p></p>
 <table width="100%" border="0">
-<? 
+<?php 
 //seleciona perguntas bloco 2
 $sqltemp="select * from perguntas where bloco = 3";
 $rstemp_query=mysql_query($sqltemp,$conntemp);
@@ -220,35 +220,35 @@ $rstemp_query=mysql_query($sqltemp,$conntemp);
   <form name="avaliar" action="inclui.php" method="post">
     <font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Pergunta: 
     Quanto à avaliação...</strong></font></td></tr> 
-        <? //escreve as perguntas do bloco 1
+        <?php //escreve as perguntas do bloco 1
 		while($rstemp=$rstemp=mysql_fetch_array($rstemp_query) ){ ?>
-                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<? echo $rstemp["perguntas"]; ?>] </font></td></tr>
+                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<?php echo $rstemp["perguntas"]; ?>] </font></td></tr>
                 <tr> 
-                <? //escreve os registros disciplinas e docentes 
+                <?php //escreve os registros disciplinas e docentes 
 					for($ii=0;$ii<$totlinhas;$ii++){
 				?>
                     <td bgcolor="#99CCFF"> <font size="1" face="Verdana, Arial, Helvetica, sans-serif">
-                      <? echo $disc[$ii]; ?> || <b><?  echo $doc[$ii]; ?>:</b></font> 
-					  <select name="resp<? echo $resp[$ii];?>">
+                      <?php echo $disc[$ii]; ?> || <b><?php  echo $doc[$ii]; ?>:</b></font> 
+					  <select name="resp<?php echo $resp[$ii];?>">
                           <option value="1">1</option>
                           <option value="2">2</option>
                           <option value="3">3</option>
                           <option value="4">4</option>
                           <option value="5">5</option>
                       </select>
-                      </td><?  } ?>
+                      </td><?php  } ?>
                   
     <td> <div align="center">
-        <input name="pergunta" type="hidden" value="<? echo $rstemp["id_pergunta"]; ?>">
-          <input name="sessao" type="hidden" id="sessao" value="<? echo $SID; ?>">
-          <input name="ip" type="hidden" id="ip" value="<? echo $ip_session; ?>">
-        <input name="semestre" type="hidden" value="<? echo $semestre; ?>">
-        <input type="submit" value="Avaliar"><? echo mysql_error();?>
+        <input name="pergunta" type="hidden" value="<?php echo $rstemp["id_pergunta"]; ?>">
+          <input name="sessao" type="hidden" id="sessao" value="<?php echo $SID; ?>">
+          <input name="ip" type="hidden" id="ip" value="<?php echo $ip_session; ?>">
+        <input name="semestre" type="hidden" value="<?php echo $semestre; ?>">
+        <input type="submit" value="Avaliar"><?php echo mysql_error();?>
       </div></td></tr>
-	   <? } ?>
+	   <?php } ?>
 			</form></td>
        </tr>
-	   <?
+	   <?php
 		$rstemp2=null;
 		$rstemp=null;
 		?>
@@ -256,7 +256,7 @@ $rstemp_query=mysql_query($sqltemp,$conntemp);
 
 <p></p>
 <table width="100%" border="0">
-<? 
+<?php 
 //seleciona perguntas bloco 2
 $sqltemp="select * from perguntas where bloco = 4";
 $rstemp_query=mysql_query($sqltemp,$conntemp);
@@ -282,39 +282,39 @@ $rstemp_query=mysql_query($sqltemp,$conntemp);
   <form name="avaliar" action="inclui.php" method="post">
     <font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Pergunta: 
     Quanto aos resultados...</strong></font></td></tr> 
-        <? //escreve as perguntas do bloco 1
+        <?php //escreve as perguntas do bloco 1
 		while($rstemp=$rstemp=mysql_fetch_array($rstemp_query) ){ ?>
-                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<? echo $rstemp["perguntas"]; ?>] </font></td></tr>
+                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<?php echo $rstemp["perguntas"]; ?>] </font></td></tr>
                 <tr> 
-                <? //escreve os registros disciplinas e docentes 
+                <?php //escreve os registros disciplinas e docentes 
 					for($ii=0;$ii<$totlinhas;$ii++){
 				?>
                     <td bgcolor="#99CCFF"> <font size="1" face="Verdana, Arial, Helvetica, sans-serif">
-                      <? echo $disc[$ii]; ?> || <b><?  echo $doc[$ii]; ?>:</b></font> 
-					  <select name="resp<? echo $resp[$ii];?>">
+                      <?php echo $disc[$ii]; ?> || <b><?php  echo $doc[$ii]; ?>:</b></font> 
+					  <select name="resp<?php echo $resp[$ii];?>">
           <option value="1">1</option>
           <option value="2">2</option>
         </select>
-                      </td><?  } ?>
+                      </td><?php  } ?>
                   
     <td> <div align="center">
-        <input name="pergunta" type="hidden" value="<? echo $rstemp["id_pergunta"]; ?>">
-          <input name="sessao" type="hidden" id="sessao" value="<? echo $SID; ?>">
-          <input name="ip" type="hidden" id="ip" value="<? echo $ip_session; ?>">
-        <input name="semestre" type="hidden" value="<? echo $semestre; ?>">
-        <input type="submit" value="Avaliar"><? echo mysql_error();?>
+        <input name="pergunta" type="hidden" value="<?php echo $rstemp["id_pergunta"]; ?>">
+          <input name="sessao" type="hidden" id="sessao" value="<?php echo $SID; ?>">
+          <input name="ip" type="hidden" id="ip" value="<?php echo $ip_session; ?>">
+        <input name="semestre" type="hidden" value="<?php echo $semestre; ?>">
+        <input type="submit" value="Avaliar"><?php echo mysql_error();?>
       </div></td></tr>
-	   <? } ?>
+	   <?php } ?>
 			</form></td>
        </tr>
-	   <?
+	   <?php
 		$rstemp2=null;
 		$rstemp=null;
 		?>
 </table>
 <p></p>
 <table width="100%" border="0">
-<? 
+<?php 
 //seleciona perguntas bloco 2
 $sqltemp="select * from perguntas where bloco = 5";
 $rstemp_query=mysql_query($sqltemp,$conntemp);
@@ -344,35 +344,35 @@ $rstemp_query=mysql_query($sqltemp,$conntemp);
   <form name="avaliar" action="inclui.php" method="post">
     <font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Pergunta: 
     Geral...</strong></font></td></tr> 
-        <? //escreve as perguntas do bloco 1
+        <?php //escreve as perguntas do bloco 1
 		while($rstemp=$rstemp=mysql_fetch_array($rstemp_query) ){ ?>
-                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<? echo $rstemp["perguntas"]; ?>] </font></td></tr>
+                <tr><td colspan="9"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<?php echo $rstemp["perguntas"]; ?>] </font></td></tr>
                 <tr> 
-                <? //escreve os registros disciplinas e docentes 
+                <?php //escreve os registros disciplinas e docentes 
 					for($ii=0;$ii<$totlinhas;$ii++){
 				?>
                     <td bgcolor="#99CCFF"> <font size="1" face="Verdana, Arial, Helvetica, sans-serif">
-                      <? echo $disc[$ii]; ?> || <b><?  echo $doc[$ii]; ?>:</b></font> 
-					  <select name="resp<? echo $resp[$ii];?>">
+                      <?php echo $disc[$ii]; ?> || <b><?php  echo $doc[$ii]; ?>:</b></font> 
+					  <select name="resp<?php echo $resp[$ii];?>">
                           <option value="1">1</option>
                           <option value="2">2</option>
                           <option value="3">3</option>
                           <option value="4">4</option>
                           <option value="5">5</option>
                       </select>
-                      </td><?  } ?>
+                      </td><?php  } ?>
                   
     <td> <div align="center">
-        <input name="pergunta" type="hidden" value="<? echo $rstemp["id_pergunta"]; ?>">
-          <input name="sessao" type="hidden" id="sessao" value="<? echo $SID; ?>">
-          <input name="ip" type="hidden" id="ip" value="<? echo $ip_session; ?>">
-        <input name="semestre" type="hidden" value="<? echo $semestre; ?>">
-        <input type="submit" value="Avaliar"><? echo mysql_error();?>
+        <input name="pergunta" type="hidden" value="<?php echo $rstemp["id_pergunta"]; ?>">
+          <input name="sessao" type="hidden" id="sessao" value="<?php echo $SID; ?>">
+          <input name="ip" type="hidden" id="ip" value="<?php echo $ip_session; ?>">
+        <input name="semestre" type="hidden" value="<?php echo $semestre; ?>">
+        <input type="submit" value="Avaliar"><?php echo mysql_error();?>
       </div></td></tr>
-	   <? } ?>
+	   <?php } ?>
 			</form></td>
        </tr>
-	   <?
+	   <?php
 		$rstemp2=null;
 		$rstemp=null;
 		?>

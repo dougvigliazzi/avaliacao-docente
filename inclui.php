@@ -13,14 +13,14 @@ setTimeout("fecha()",500);
 <body oncontextmenu="return false" ondragstart="return false" onselectstart="return false" onview="return false">
 <div align="center">
 
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 
-$pergunta = $HTTP_GET_VARS["pergunta"];
-$sessao = $HTTP_GET_VARS["sessao"];
-$ip = $HTTP_GET_VARS["ip"];
+$pergunta = $_GET["pergunta"];
+$sessao = $_GET["sessao"];
+$ip = $_GET["ip"];
 $disc = $_GET["disc"];
 $nota = $_GET["nota"];
-$sem = $HTTP_GET_VARS["sem"];
+$sem = $_GET["sem"];
 $a=0;
 
 

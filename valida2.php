@@ -4,8 +4,8 @@
 <wml>
     <card title="Welcome">
         <p align="center">
-		 <? 
-			$nome = $HTTP_POST_VARS["ra"];
+		 <?php 
+			$nome = $_POST["ra"];
 			echo "R.A.: $nome";
 		 ?>
     	</p>

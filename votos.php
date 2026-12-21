@@ -1,6 +1,6 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
-<? 
+<?php require_once __DIR__ . '/mysql_compat.php'; 
 //abre conexão com o banco
 $conntemp=mysql_connect("localhost","root","");
 mysql_select_db("avalia_ol",$conntemp);
