@@ -5,11 +5,11 @@
 </head>
 
 <body>
-<? 
-$dis=$HTTP_GET_VARS["d"];
-$sem=$HTTP_GET_VARS["s"];
-$ra=$HTTP_GET_VARS["ra"];
-$disc=$HTTP_GET_VARS["nc"];
+<?php require_once __DIR__ . '/mysql_compat.php'; 
+$dis=$_GET["d"];
+$sem=$_GET["s"];
+$ra=$_GET["ra"];
+$disc=$_GET["nc"];
 
 //abre conexão com o banco
 $conntemp=mysql_connect("localhost","root","");
@@ -24,8 +24,8 @@ $rstemp_query=mysql_query($sqltemp,$conntemp);
   <tr>
     <td><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>
       <div align="center">Nota para o [<font color="#0066CC"> 
-        <?   echo $sem ; ?>
-        º Semestre :: R.A. <?   echo $ra ; ?></font>]</div>
+        <?php   echo $sem ; ?>
+        º Semestre :: R.A. <?php   echo $ra ; ?></font>]</div>
       </strong></font> <table width="100%" border="1" cellpadding="1" cellspacing="0" bordercolor="#000000">
         <tr bgcolor="#CCCCCC"> 
           <td width="31%"> 
@@ -34,32 +34,32 @@ $rstemp_query=mysql_query($sqltemp,$conntemp);
             <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Nota</strong>:</font></div></td>
           <td width="10%"> 
             <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Faltas:</strong> 
-              <? //escreve os registros selecionados
+              <?php //escreve os registros selecionados
 		;
 	   	while($rstemp=$rstemp=mysql_fetch_array($rstemp_query) ){?>
               </font></div></td>
         </tr>
         <tr> 
-          <td><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong><? echo $rstemp["disc"]; ?></strong></font></div></td>
+          <td><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong><?php echo $rstemp["disc"]; ?></strong></font></div></td>
           <td width="10%">
 <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-              <?   if($rstemp["nota"]==NULL){
+              <?php   if($rstemp["nota"]==NULL){
 	  			echo "<b>S/N *</b>";
 			} else {
 	  if($rstemp["nota"] < 5){ ?></font> 
-              <font color="#FF0000"><b> <? echo $rstemp["nota"]; ?> </b></font>
+              <font color="#FF0000"><b> <?php echo $rstemp["nota"]; ?> </b></font>
               <font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-              <? } else {
+              <?php } else {
 	  			 echo "<b>";
 				 echo $rstemp["nota"];
 	  			 echo "<b>";} }?>
               </font></div></td>
           <td width="10%">
 <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><b> 
-              <?   echo $rstemp["freq"]; ?>
+              <?php   echo $rstemp["freq"]; ?>
               </b></font><br>
             </div></td>
-          <? }  
+          <?php }  
 		$rstemp=null;
 
 		mysql_close($conntemp);

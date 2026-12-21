@@ -1,8 +1,8 @@
-<?php
+<?php require_once __DIR__ . '/mysql_compat.php';
 
-$senha = $HTTP_POST_VARS["chave"];
-$senhan = $HTTP_POST_VARS["chaveo_nova"];
-$ra = $HTTP_POST_VARS["ra"];
+$senha = $_POST["chave"];
+$senhan = $_POST["chaveo_nova"];
+$ra = $_POST["ra"];
 
 $conexao = mysql_connect("localhost","root","");
 $db = mysql_select_db("avalia_ol",$conexao);

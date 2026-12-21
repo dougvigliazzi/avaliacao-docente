@@ -1,5 +1,5 @@
 <html>
-<?php
+<?php require_once __DIR__ . '/mysql_compat.php';
 $raG = $_GET["ra"];
 $conexao = mysql_connect("localhost","root","");
 $db = mysql_select_db("notas",$conexao);
@@ -22,8 +22,8 @@ $n_ordem= $linha["n_ordem"];
   <table width="200" border="0">
     <tr> 
       <td><div align="right"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">R.A.:</font></div></td>
-      <td><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong><? echo $ra; ?> 
-        <input type="hidden" name="ra" value="<? echo $ra; ?>">
+      <td><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong><?php echo $ra; ?> 
+        <input type="hidden" name="ra" value="<?php echo $ra; ?>">
         </strong> </font></td>
     </tr>
     <tr> 

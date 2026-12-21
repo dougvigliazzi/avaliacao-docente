@@ -4,14 +4,14 @@
 <title>Sistema de Avalia&ccedil;&atilde;o de Docentes : Validacao</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
-<? 
+<?php require_once __DIR__ . '/mysql_compat.php'; 
 //registro de session
   session_start();
-  session_register("nome_s");
-  session_register("ra_s");
+  $_SESSION['nome_s'] = $nome_s ?? null;
+  $_SESSION['ra_s'] = $ra_s ?? null;
   
-$name_session=$HTTP_POST_VARS["email"];
-$ra_session=$HTTP_POST_VARS["chave"];
+$name_session=$_POST["email"];
+$ra_session=$_POST["chave"];
 
 $nome=$name_session;
 $senha=$pass_session;
@@ -27,18 +27,18 @@ if (($rstemp==0)){
 ?>
 <body oncontextmenu="return false" ondragstart="return false" onselectstart="return false" onview="return false">
 <div align="center"><b><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-  <?   echo $nome; ?>
+  <?php   echo $nome; ?>
   </font></b><font size="2" face="Verdana, Arial, Helvetica, sans-serif">, você 
   não é um usuário cadastrado em nosso SISTEMA!<br>
   Tente <A href='index.php'>Conectar-se</a> novamente como um usuário válido 
-  <?   exit();
+  <?php   exit();
 
 }else{
 $ra=$rstemp["ra"];
 //if ($rstemp["senha"]==$senha){
 $name_session=$ra;
 //$pass_session=$senha;
-$ip_session=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+$ip_session=$_SERVER['REMOTE_ADDR'];
 $SID=md5($nome);
 echo "<center>
 <font size=2 face='Verdana, Arial, Helvetica, sans-serif'><b> Você é: ";
@@ -62,9 +62,9 @@ $semestre=$rstemp["semestre"];
 <form action="entrada.php" method="post" name="login">
   <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
 Confira se seu <b>NOME</b> e <b>e-mail</b> est&atilde;o CORRETOS!<br>
-    <input name="ra" value="<? echo $ra; ?>" type="hidden">
-    <input name="semestre" value="<? echo $rstemp["semestre"]; ?>" type="hidden">
-    <input name="nome" value="<? echo $rstemp["nome"];?>" type="hidden">
+    <input name="ra" value="<?php echo $ra; ?>" type="hidden">
+    <input name="semestre" value="<?php echo $rstemp["semestre"]; ?>" type="hidden">
+    <input name="nome" value="<?php echo $rstemp["nome"];?>" type="hidden">
     <input type="submit" value="Ir para avalia&ccedil;&atilde;o">
     </font> </div>
 </form>
@@ -72,7 +72,7 @@ Confira se seu <b>NOME</b> e <b>e-mail</b> est&atilde;o CORRETOS!<br>
   <strong><font color="#FF0000" size="3">Estas informações não serão registradas, 
   este é apenas um meio de assegurar a integridade, confiabilidade e impedir assim 
   a duplicidade dos dados.</font></strong> 
-  <?
+  <?php
 }
 
 mysql_close($conntemp);

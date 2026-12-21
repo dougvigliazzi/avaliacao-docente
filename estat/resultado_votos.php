@@ -1,10 +1,10 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<? 
+<?php require_once __DIR__ . '/../mysql_compat.php'; 
 //pega variáveis enviadas
-$name=$HTTP_POST_VARS["nome"];
-$ra=$HTTP_POST_VARS["ra"];
+$name=$_POST["nome"];
+$ra=$_POST["ra"];
 
 //abre conexão com o banco
 $conntemp=mysql_connect("localhost","root","");
@@ -35,56 +35,56 @@ $rstemp2=$rstemp_query2=mysql_query($sqltemp2,$conntemp);
   <tr> 
     <td colspan="2" bgcolor="#6699FF"> <div align="center"><font color="#FFFFFF"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">pergunta</font></strong></font></div></td>
     <td bgcolor="#6699FF"> <div align="center"><font color="#FFFFFF"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">semestre</font></strong></font></div></td>
-    <? while($rstemp2=mysql_fetch_array($rstemp_query2)){?>
+    <?php while($rstemp2=mysql_fetch_array($rstemp_query2)){?>
     <td bgcolor="#6699FF"> <div align="center"><font color="#FFFFFF" size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong> 
-        <?   echo $rstemp2["docente"]; ?>
+        <?php   echo $rstemp2["docente"]; ?>
         / 
-        <?   echo $rstemp2["disciplina"]; ?>
+        <?php   echo $rstemp2["disciplina"]; ?>
         </strong></font></div></td>
-    <? } ?>
+    <?php } ?>
     <td><div align="center"></div></tr>
-  <? while($rstemp=mysql_fetch_array($rstemp_query)){?>
+  <?php while($rstemp=mysql_fetch_array($rstemp_query)){?>
   <tr> 
     <td> <div align="left"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <?   echo $rstemp["id_pergunta"]; ?>
+        <?php   echo $rstemp["id_pergunta"]; ?>
         </font></div></td>
     <td><font size="1" face="Verdana, Arial, Helvetica, sans-serif">
-      <?   echo $rstemp["perguntas"]; ?>
+      <?php   echo $rstemp["perguntas"]; ?>
       </font></td>
     <td> <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>
-        <?   echo $rstemp["semestre"]; ?>
+        <?php   echo $rstemp["semestre"]; ?>
         </strong></font> </div></td>
     <td> <div align="center"> 
-        <?   echo $rstemp["resp1"]; ?>
+        <?php   echo $rstemp["resp1"]; ?>
       </div></td>
     <td> <div align="center"> 
-        <?   echo $rstemp["resp2"]; ?>
+        <?php   echo $rstemp["resp2"]; ?>
       </div></td>
     <td> <div align="center"> 
-        <?   echo $rstemp["resp3"]; ?>
+        <?php   echo $rstemp["resp3"]; ?>
       </div></td>
     <td> <div align="center"> 
-        <?   echo $rstemp["resp4"]; ?>
+        <?php   echo $rstemp["resp4"]; ?>
       </div></td>
     <td> <div align="center"> 
-        <?   echo $rstemp["resp5"]; ?>
+        <?php   echo $rstemp["resp5"]; ?>
       </div></td>
     <td> <div align="center"> 
-        <?   echo $rstemp["resp6"]; ?>
+        <?php   echo $rstemp["resp6"]; ?>
       </div></td>
     <td> <div align="center"> 
-        <?   echo $rstemp["resp7"]; ?>
+        <?php   echo $rstemp["resp7"]; ?>
       </div></td>
     <td> <div align="center"> 
-        <?   echo $rstemp["resp8"]; ?>
+        <?php   echo $rstemp["resp8"]; ?>
       </div></td>
   </tr>
-  <? }  
+  <?php }  
 $rstemp=null;
  ?>
 </table>
 <p> 
-  <? 
+  <?php 
 $sqlcont="select count(*) from controle_ra where semestre = 1";
 $rstempcont=$rstemp_query=mysql_query($sqlcont,$conntemp);
 $cont=mysql_num_rows($rstempcont);
@@ -97,7 +97,7 @@ $total=$cont2/$cont;
 
 echo "<br><b>Total de Registros: </b>$total";
 ?>
-  <?
+  <?php
 mysql_close($conntemp);
 $conntemp=null;
 

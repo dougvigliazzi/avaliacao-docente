@@ -7,10 +7,10 @@
 color: #990000;
 }
 </style>
-<?
-$ra=$HTTP_POST_VARS["ra"];
-$semestre=$HTTP_POST_VARS["semestre"];
-$ip_session=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+<?php require_once __DIR__ . '/mysql_compat.php';
+$ra=$_POST["ra"];
+$semestre=$_POST["semestre"];
+$ip_session=$_SERVER['REMOTE_ADDR'];
 $SID=md5($ra);
 $SID=$SID.$semestre;
 include ("dic_sql.inc");
@@ -62,15 +62,15 @@ function textCounter(field, countfield, maxlimit) {
   </tr>
   <tr> 
     <td><p align="center"><font face="Verdana, Arial, Helvetica, sans-serif"><strong>[ 
-        <? echo "  Semestre: "; echo $semestre; echo "º"?> </strong> , Bem 
+        <?php echo "  Semestre: "; echo $semestre; echo "º"?> </strong> , Bem 
         Vindo ao Sistema! <strong>]</strong></font></p></td>
     <td width="60"> 
       <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong></strong></font></div></td>
-    <td width="120"><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a href="atualiza_senha.php?ra=<? echo $ra ?>" target="notas"></a><strong><a href="javascript:timer()">SAIR</a></strong></font></div></td>
+    <td width="120"><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a href="atualiza_senha.php?ra=<?php echo $ra ?>" target="notas"></a><strong><a href="javascript:timer()">SAIR</a></strong></font></div></td>
   </tr>
   <tr> 
 </table>
-<? 
+<?php 
 //seleciona perguntas bloco 1
 $sqltemp="select * from perguntas where bloco = 1";
 $rstemp_query=mysql_query($sqltemp,$conexao);
@@ -91,7 +91,7 @@ $i=0;
 				}
 ?>
 <table width="100%" border="0" id="tabela">
-<? // cabecalho bloco 1 ?>
+<?php // cabecalho bloco 1 ?>
 <tr>
     <td colspan="11"><table width="100%" border="0">
         <tr> 
@@ -123,27 +123,27 @@ $i=0;
         <td colspan="11"> 
     <font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Pergunta: 
     </strong></font></td></tr> 
-        <? //escreve as perguntas do bloco 1
+        <?php //escreve as perguntas do bloco 1
 		while($rstemp=mysql_fetch_array($rstemp_query)){
 		$xi=1; ?>
                 <tr>
-      <td colspan="11"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<? echo $rstemp["perguntas"]; ?>] 
+      <td colspan="11"><font size="2" face="Verdana, Arial, Helvetica, sans-serif">[<?php echo $rstemp["perguntas"]; ?>] 
         </font></td>
     </tr>
-  	<form name="avaliar<? echo $resp[$xi]; ?>" action="inclui.php" method="get" target="_blank" onSubmit="return disableForm(this);">
+  	<form name="avaliar<?php echo $resp[$xi]; ?>" action="inclui.php" method="get" target="_blank" onSubmit="return disableForm(this);">
 
 
-        <tr bgcolor="#99CCFF" id="linha<? echo $rstemp["id_pergunta"]; ?>"> 
-        <? //escreve os registros disciplinas e docentes 
+        <tr bgcolor="#99CCFF" id="linha<?php echo $rstemp["id_pergunta"]; ?>"> 
+        <?php //escreve os registros disciplinas e docentes 
 	$perg=$rstemp["id_pergunta"];
 	for($ii=0;$ii<$totlinhas;$ii++){
 				?>
-      <td id="cel<? echo $perg; echo $ii;?>"> <font size="1" face="Verdana, Arial, Helvetica, sans-serif">
+      <td id="cel<?php echo $perg; echo $ii;?>"> <font size="1" face="Verdana, Arial, Helvetica, sans-serif">
 
-        <? echo $disc[$ii]; ?> <br>
+        <?php echo $disc[$ii]; ?> <br>
         <b> 
-        <? echo $doc[$ii]; ?>
-        :</b></font> <select id="td<? echo $ii;?>" name="nota[]" onChange="cel<? echo $perg; echo $ii; ?>.bgColor='#99FF00'">
+        <?php echo $doc[$ii]; ?>
+        :</b></font> <select id="td<?php echo $ii;?>" name="nota[]" onChange="cel<?php echo $perg; echo $ii; ?>.bgColor='#99FF00'">
           <option value="A">A</option>
           <option value="B">B</option>
           <option value="C">C</option>
@@ -151,29 +151,29 @@ $i=0;
           <option value="E">E</option>
           <option value="F">F</option>
         </select>
-        <input name="disc[]" type="hidden" value="<? echo $resp[$ii]; ?>">
+        <input name="disc[]" type="hidden" value="<?php echo $resp[$ii]; ?>">
 
       	</td>
 
 
 
-	<? } ?>
+	<?php } ?>
 	</tr>
 </td>
 <td>
-        <input name="pergunta" type="hidden" value="<? echo $rstemp["id_pergunta"]; ?>">
-        <input name="sessao" type="hidden" id="sessao" value="<? echo $SID; ?>">
-        <input name="ip" type="hidden" id="ip" value="<? echo $ip_session; ?>">
-        <input name="sem" type="hidden" value="<? echo $semestre; ?>">
+        <input name="pergunta" type="hidden" value="<?php echo $rstemp["id_pergunta"]; ?>">
+        <input name="sessao" type="hidden" id="sessao" value="<?php echo $SID; ?>">
+        <input name="ip" type="hidden" id="ip" value="<?php echo $ip_session; ?>">
+        <input name="sem" type="hidden" value="<?php echo $semestre; ?>">
  
-       <input name="env" type="submit" value="OK" onClick="linha<? echo $rstemp["id_pergunta"]; ?>.bgColor='backColor'">
-        <? echo mysql_error();?></div>
+       <input name="env" type="submit" value="OK" onClick="linha<?php echo $rstemp["id_pergunta"]; ?>.bgColor='backColor'">
+        <?php echo mysql_error();?></div>
 
 
-</form><?  } ?>
+</form><?php  } ?>
 </td>
 </tr>
-	<?
+	<?php
 		$rstemp2=null;
 		$rstemp=null;
 	?>
@@ -191,16 +191,16 @@ $i=0;
     <tr colspan=2> 
       <td valign="top" bgcolor="#99CCFF"> 
         <textarea name="comentario" cols="70" rows="10" id="comentario" wrap="hard" onKeyDown="textCounter(this.form.comentario,this.form.remLentext,4096);" onKeyUp="textCounter(this.form.comentario,this.form.remLentext,4096);"></textarea> 
-        <input name="sessao" type="hidden" id="sessao" value="<? echo $SID; ?>"> 
-	<input name="ra" type="hidden" id="sessao" value="<? echo $ra; ?>">
-        <input name="ip" type="hidden" id="ip" value="<? echo $ip_session; ?>">
-        <input name="semestre" type="hidden" value="<? echo $semestre; ?>"> <? echo $semestre; ?>
+        <input name="sessao" type="hidden" id="sessao" value="<?php echo $SID; ?>"> 
+	<input name="ra" type="hidden" id="sessao" value="<?php echo $ra; ?>">
+        <input name="ip" type="hidden" id="ip" value="<?php echo $ip_session; ?>">
+        <input name="semestre" type="hidden" value="<?php echo $semestre; ?>"> <?php echo $semestre; ?>
 
-<? if($totlinhas==0 || $totlinhas==NULL){ ?>
+<?php if($totlinhas==0 || $totlinhas==NULL){ ?>
 	<H3>IMPOSS&Iacute;VEL CONCLUIR!</H3>
-<? }else{ ?>
+<?php }else{ ?>
         <input type="submit" name="Submit" value="Concluir">
-<? }; ?>
+<?php }; ?>
       </td>
       <td valign="top" bgcolor="#99CCFF">
 	<font size=6 color="red"><b>Clique em concluir para finalizar.</b><br>Ao clicar em <B>CONCLUIR</B> não ser&aacute; poss&iacute;vel<br> acessar no sistema <B>NOVAMENTE!</B></font>

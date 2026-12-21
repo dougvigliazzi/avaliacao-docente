@@ -40,7 +40,7 @@ document.csv.escreve.value = temp;
     <input type="hidden" name="escrever">
     <br><select name="tabela">
       <option>Selecione a tabela de destino</option>
-    <?
+    <?php require_once __DIR__ . '/../mysql_compat.php';
 //  include("conectar_brw.inc");
 $user="root";
 $chave="";
@@ -55,8 +55,8 @@ $resultado=mysql_query($consulta,$conexao) or die("ERRO");
 while($rstemp=mysql_fetch_array($resultado) ){
 ?>
 	
-      <option value="<?	echo $rstemp["Tables_in_notas"]; ?>"><? echo $rstemp["Tables_in_notas"];?> 
-<? } ?>	  
+      <option value="<?php	echo $rstemp["Tables_in_notas"]; ?>"><?php echo $rstemp["Tables_in_notas"];?> 
+<?php } ?>	  
     </select>
     <br>
     <input name="cheque" type="checkbox" value="checkbox" OnClick="javascript:esc(this.form);">
